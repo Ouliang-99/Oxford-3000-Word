@@ -1,7 +1,7 @@
 {
-  "name": "Oxford 3000 Flashcards",
-  "short_name": "Oxford3000",
-  "description": "Learn Oxford 3000 vocabulary with premium flashcards",
+  "name": "Oxford 3000 Word",
+  "short_name": "OxfordWord",
+  "description": "Master Oxford 3000 vocabulary with premium learning experience",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",

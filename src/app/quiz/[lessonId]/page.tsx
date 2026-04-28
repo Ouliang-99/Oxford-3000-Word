@@ -79,9 +79,11 @@ export default function QuizPage() {
   };
 
   const handleAnswer = async (isCorrect: boolean) => {
+    // Pass isCorrect to markWordMastered to calculate XP and SRS
+    await markWordMastered(currentWord.word, isCorrect);
+
     if (isCorrect) {
       setScore(s => s + 1);
-      await markWordMastered(currentWord.word);
       // If correct, wait a bit then go next
       setTimeout(nextWord, 1000);
     } else {

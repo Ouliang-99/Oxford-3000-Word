@@ -41,3 +41,13 @@ export const getLessonById = (id: number) => {
   const lessons = getLessons();
   return lessons[index] || [];
 };
+
+export const getAllWords = () => {
+  return words.map(word => ({
+    word,
+    thai: thaiTranslations[word]?.thai || word,
+    phonetic: thaiTranslations[word]?.phonetic || "...",
+    example: thaiTranslations[word]?.example || "",
+    exampleThai: thaiTranslations[word]?.exampleThai || "",
+  }));
+};

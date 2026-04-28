@@ -3,13 +3,13 @@ import "./globals.css";
 import BottomNav from "@/components/BottomNav";
 
 export const metadata: Metadata = {
-  title: "Oxford 3000 Quiz",
-  description: "Master English vocabulary with interactive quizzes",
+  title: "Oxford 3000 Word",
+  description: "Master English vocabulary with premium interactive experience",
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Oxford 3000',
+    title: 'Oxford Word',
   },
   icons: {
     icon: '/favicon.ico',
