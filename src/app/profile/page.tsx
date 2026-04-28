@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { getStats, UserStats, getXpLevel } from '@/lib/storage';
 import { Card, CardContent } from "@/components/ui/card";
 import { Flame, Calendar, CheckCircle, Trophy, Star, Target, Zap } from 'lucide-react';
+import Image from 'next/image';
 
 export default function ProfilePage() {
   const [mounted, setMounted] = useState(false);
@@ -27,11 +28,11 @@ export default function ProfilePage() {
     .sort((a, b) => new Date(b[0]).getTime() - new Date(a[0]).getTime());
 
   const achievementList = [
-    { id: 'first_word', name: 'คำแรกของฉัน', desc: 'จำคำศัพท์สำเร็จ 1 คำ', icon: <Star className="text-yellow-500" /> },
-    { id: 'centurion', name: 'ร้อยคำแรก', desc: 'จำคำศัพท์สำเร็จ 100 คำ', icon: <Trophy className="text-orange-500" /> },
-    { id: 'lesson_starter', name: 'บทเรียนแรก', desc: 'เรียนจบ 1 บทเรียน', icon: <CheckCircle className="text-green-500" /> },
-    { id: 'seven_day_streak', name: 'ความพยายาม', desc: 'เรียนต่อเนื่อง 7 วัน', icon: <Flame className="text-red-500" /> },
-    { id: 'xp_novice', name: 'นักสะสมแต้ม', desc: 'สะสมแต้มครบ 1,000 XP', icon: <Zap className="text-blue-500" /> },
+    { id: 'first_word', name: 'คำแรกของฉัน', desc: 'จำคำศัพท์สำเร็จ 1 คำ', image: '/images/achievements/first_word.png' },
+    { id: 'centurion', name: 'ร้อยคำแรก', desc: 'จำคำศัพท์สำเร็จ 100 คำ', image: '/images/achievements/centurion.png' },
+    { id: 'lesson_starter', name: 'บทเรียนแรก', desc: 'เรียนจบ 1 บทเรียน', image: '/images/achievements/lesson_starter.png' },
+    { id: 'seven_day_streak', name: 'ความพยายาม', desc: 'เรียนต่อเนื่อง 7 วัน', image: '/images/achievements/seven_day_streak.png' },
+    { id: 'xp_novice', name: 'นักสะสมแต้ม', desc: 'สะสมแต้มครบ 1,000 XP', image: '/images/achievements/xp_novice.png' },
   ];
 
   return (
@@ -92,8 +93,15 @@ export default function ProfilePage() {
                 key={ach.id} 
                 className={`shrink-0 w-32 h-40 rounded-3xl p-4 flex flex-col items-center justify-center text-center space-y-3 transition-all ${isUnlocked ? 'glass bg-primary/10 border-primary/20' : 'bg-white/5 opacity-40 grayscale'}`}
               >
-                <div className={`p-3 rounded-2xl ${isUnlocked ? 'bg-white shadow-xl' : 'bg-black/20'}`}>
-                  {ach.icon}
+                <div className={`relative w-20 h-20 rounded-2xl overflow-hidden ${isUnlocked ? 'bg-white shadow-xl' : 'bg-black/20'}`}>
+                  <Image 
+                    src={ach.image} 
+                    alt={ach.name}
+                    fill
+                    sizes="80px"
+                    className={`object-contain p-1 ${isUnlocked ? '' : 'opacity-40 grayscale'}`}
+                    style={{ imageRendering: 'pixelated' }}
+                  />
                 </div>
                 <div>
                   <p className="text-[10px] font-black leading-tight uppercase mb-1">{ach.name}</p>

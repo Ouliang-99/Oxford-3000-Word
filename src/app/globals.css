@@ -32,6 +32,13 @@
   * {
     @apply border-border;
     -webkit-tap-highlight-color: transparent;
+    /* Hide scrollbar for all elements */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+  }
+  
+  *::-webkit-scrollbar {
+    display: none; /* Chrome/Safari/Opera */
   }
   
   button, [role="button"], a {

@@ -16,6 +16,7 @@ export interface UserStats {
     nextReviewDate: string; 
     easeFactor: number;   // default 2.5
   }>;
+  name?: string; // เพิ่มฟิลด์ชื่อ
 }
 
 const STORAGE_KEY = 'oxford_3000_progress';
@@ -30,6 +31,7 @@ const getInitialStats = (): UserStats => ({
   xp: 0,
   achievements: [],
   srsData: {},
+  name: '', // ค่าเริ่มต้นเป็นค่าว่าง
 });
 
 export const getStats = async (): Promise<UserStats> => {
@@ -170,4 +172,4 @@ export const getTodayMastered = async () => {
 };
 
 // Explicit exports to ensure HMR picks them up
-export { getLessonProgress, saveLessonProgress };
+// (Already exported above via 'export const')

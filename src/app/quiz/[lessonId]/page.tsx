@@ -84,10 +84,10 @@ export default function QuizPage() {
 
     if (isCorrect) {
       setScore(s => s + 1);
-      // If correct, wait a bit then go next
+      // Reverted to original smooth pace
       setTimeout(nextWord, 1000);
     } else {
-      // If wrong, show the preview as an "Answer Key"
+      // Reverted to original smooth pace
       setTimeout(() => setShowPreview(true), 1000);
     }
   };
