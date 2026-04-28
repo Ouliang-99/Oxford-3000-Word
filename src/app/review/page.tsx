@@ -141,8 +141,7 @@ export default function ReviewPage() {
       <div className="flex-1 flex items-center justify-center">
         {currentWord && (
           <QuizCard 
-            word={currentWord.word}
-            phonetic={currentWord.phonetic}
+            question={currentWord.word}
             choices={choices}
             correctAnswer={currentWord.thai}
             onAnswer={handleAnswer}

@@ -43,11 +43,12 @@ export const getLessonById = (id: number) => {
 };
 
 export const getAllWords = () => {
-  return words.map(word => ({
+  return words.map((word, i) => ({
     word,
     thai: thaiTranslations[word]?.thai || word,
     phonetic: thaiTranslations[word]?.phonetic || "...",
     example: thaiTranslations[word]?.example || "",
     exampleThai: thaiTranslations[word]?.exampleThai || "",
+    lessonId: Math.floor(i / WORDS_PER_LESSON) + 1
   }));
 };
